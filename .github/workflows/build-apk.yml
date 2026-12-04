@@ -1,16 +1,4 @@
 
-      - name: Fix Java and Kotlin compatibility
-        run: |
-          cat >> pinkspace/app/build.gradle.kts <<'EOF'
-          android {
-              compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
-          }
-          EOF
-
-
 name: Build PinkSpace APK
 
 on:
@@ -51,6 +39,17 @@ jobs:
         run: |
           unzip -q PinkSpaceAndroid-Project-v3.zip -d pinkspace
           test -f pinkspace/settings.gradle.kts
+
+      - name: Fix Java and Kotlin compatibility
+        run: |
+          cat >> pinkspace/app/build.gradle.kts <<'EOF'
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          EOF
 
       - name: Build APK
         run: gradle -p pinkspace assembleDebug
